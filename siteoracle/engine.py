@@ -1,4 +1,5 @@
 """Metric, local-only warehouse screening on a common 30 m UTM grid."""
+from contextlib import closing
 import csv
 import json
 import math
@@ -174,7 +175,7 @@ def screen(pack, project, options=None, progress=lambda phase,pct: None):
             pdf.drawString(44,790-20*(i%36),line[:105])
         pdf.save()
         out.rename(runs/run_id)
-    with sqlite3.connect(project/"catalog.sqlite") as db:
+    with closing(sqlite3.connect(project/"catalog.sqlite")) as db, db:
         db.execute("CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY, pack TEXT, zones INTEGER)")
         db.execute("INSERT INTO runs VALUES (?,?,?)",(run_id,manifest["pack_id"],len(records)))
     return runs/run_id
