@@ -1,0 +1,29 @@
+name: Windows alpha
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Package embedded Python, GIS libraries and Qt
+        run: python packaging/windows/build_embedded.py dist --compiler "${env:ProgramFiles(x86)}/NSIS/makensis.exe"
+      - name: Verify portable application
+        run: |
+          Expand-Archive dist/SiteOracle-portable.zip "$env:RUNNER_TEMP/portable"
+          & "$env:RUNNER_TEMP/portable/SiteOracle/runtime/python.exe" packaging/windows/smoke.py
+      - name: Verify installed application
+        run: |
+          $install = Start-Process dist/SiteOracle-Windows-x64.exe -ArgumentList /S -Wait -PassThru
+          if ($install.ExitCode) { exit $install.ExitCode }
+          & "$env:LOCALAPPDATA/SiteOracle/runtime/python.exe" packaging/windows/smoke.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Start-Process "$env:LOCALAPPDATA/SiteOracle/Uninstall.exe" -ArgumentList /S -Wait
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SiteOracle-Windows-x64
+          path: dist/*

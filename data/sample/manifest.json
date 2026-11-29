@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "pack_id": "sanand-fictional-v1",
+  "layers": [
+    {
+      "id": "dem",
+      "path": "dem.tif",
+      "sha256": "bfbb8734023c1e65f2527c4e298ce7f3e83b40db710f17fd1ff5b127d3c7a6a3",
+      "source": "SiteOracle synthetic generator",
+      "version": "1",
+      "acquired_at": "2026-11-29",
+      "license": "CC0-1.0",
+      "crs": "EPSG:32643"
+    },
+    {
+      "id": "cover",
+      "path": "cover.tif",
+      "sha256": "49b1ca1cac7079bc1b123b7d2fc95731845ee0b773c46e94f2306bf36165ad9e",
+      "source": "SiteOracle synthetic generator",
+      "version": "1",
+      "acquired_at": "2026-11-29",
+      "license": "CC0-1.0",
+      "crs": "EPSG:32643"
+    },
+    {
+      "id": "water",
+      "path": "water.tif",
+      "sha256": "b31fb51d76c00da12dd96599876919cf5914439e72517e9a9728875f1d13cf50",
+      "source": "SiteOracle synthetic generator",
+      "version": "1",
+      "acquired_at": "2026-11-29",
+      "license": "CC0-1.0",
+      "crs": "EPSG:32643"
+    },
+    {
+      "id": "aoi",
+      "path": "aoi.gpkg",
+      "sha256": "d857f326ce27b042089e08381a755ab04f79503772f1626191bb307279a81d8f",
+      "source": "SiteOracle synthetic generator",
+      "version": "1",
+      "acquired_at": "2026-11-29",
+      "license": "CC0-1.0",
+      "crs": "EPSG:32643"
+    },
+    {
+      "id": "roads",
+      "path": "roads.gpkg",
+      "sha256": "c216dd54f760fb9f4fda907eb16bb46b001a90a4fc2cd0318f49c15e80d4b330",
+      "source": "SiteOracle synthetic generator",
+      "version": "1",
+      "acquired_at": "2026-11-29",
+      "license": "CC0-1.0",
+      "crs": "EPSG:32643"
+    },
+    {
+      "id": "constraints",
+      "path": "constraints.gpkg",
+      "sha256": "87dd181ceb357c17edc64ef92fe3cd2c459627ccb359fbc2d9b9e9f54cdb2dc5",
+      "source": "SiteOracle synthetic generator",
+      "version": "1",
+      "acquired_at": "2026-11-29",
+      "license": "CC0-1.0",
+      "crs": "EPSG:32643"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "weights": [
+    0.3,
+    0.35,
+    0.2,
+    0.15
+  ],
+  "threshold": 70,
+  "min_ha": 5,
+  "width_m": 60,
+  "slope_good": 2,
+  "slope_bad": 8,
+  "road_good": 500,
+  "road_bad": 5000,
+  "water_limit": 80,
+  "seed": 42
+}
